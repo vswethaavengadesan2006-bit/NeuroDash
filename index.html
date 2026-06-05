@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NeuroDash | Contest Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="background-orb orb-one"></div>
+  <div class="background-orb orb-two"></div>
+  <div class="grid-overlay"></div>
+
+  <main class="app-shell">
+    <section id="auth-screen" class="screen screen-active auth-layout">
+      <div class="hero-panel auth-hero">
+        <p class="eyebrow">Secure player access</p>
+        <h1>NeuroDash</h1>
+        <p class="hero-copy">
+          Login or create your player account first. After that, you can enter the home page,
+          see your username, and compete for a place on the leaderboard.
+        </p>
+
+        <div class="hero-stats">
+          <div class="stat-card">
+            <span class="stat-value">Login</span>
+            <span class="stat-label">Required</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">Top 3</span>
+            <span class="stat-label">Leaderboard</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">3</span>
+            <span class="stat-label">Levels</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="card auth-card auth-screen-card">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Player access</p>
+            <h2 class="compact-title">Login / Sign Up</h2>
+          </div>
+          <div class="mode-switch">
+            <button id="login-mode-btn" class="mode-btn mode-btn-active" type="button">Login</button>
+            <button id="signup-mode-btn" class="mode-btn" type="button">Sign Up</button>
+          </div>
+        </div>
+
+        <form id="auth-form" class="auth-form">
+          <label class="field">
+            <span>Username</span>
+            <input id="username-input" name="username" type="text" maxlength="20" autocomplete="username" required>
+          </label>
+
+          <label class="field">
+            <span>Password</span>
+            <input id="password-input" name="password" type="password" minlength="6" autocomplete="current-password" required>
+          </label>
+
+          <button id="auth-submit-btn" class="primary-btn" type="submit">Login</button>
+        </form>
+
+        <p id="auth-message" class="message-text"></p>
+      </section>
+    </section>
+
+    <section id="home-screen" class="screen hero-layout hidden">
+      <div class="hero-panel">
+        <p class="eyebrow">Player home</p>
+        <h1>NeuroDash</h1>
+        <p class="hero-copy">
+          Welcome back, <span id="home-username">Player</span>. Launch your next run,
+          save your score automatically, and track the top players on the board.
+        </p>
+
+        <div class="hero-stats">
+          <div class="stat-card">
+            <span class="stat-value" id="player-best-home">0</span>
+            <span class="stat-label">Best Score</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="player-games-home">0</span>
+            <span class="stat-label">Games Played</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">3</span>
+            <span class="stat-label">Levels</span>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <div id="user-panel" class="user-panel">
+            <p class="subtle-copy">Logged in as</p>
+            <div class="user-chip">
+              <strong id="player-name">Player</strong>
+              <button id="logout-btn" class="ghost-btn" type="button">Logout</button>
+            </div>
+          </div>
+          <button id="start-btn" class="primary-btn">Launch NeuroDash</button>
+          <p id="start-hint" class="subtle-copy">Your score will be saved automatically after the run.</p>
+        </div>
+      </div>
+
+      <aside class="stack-panel">
+        <section class="card leaderboard-card">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Live ranking</p>
+              <h2 class="compact-title">Top 3 Players</h2>
+            </div>
+            <button id="refresh-board-btn" class="ghost-btn" type="button">Refresh</button>
+          </div>
+          <div id="leaderboard-list" class="leaderboard-list"></div>
+        </section>
+
+        <section class="card">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Player stats</p>
+              <h2 class="compact-title">Your Progress</h2>
+            </div>
+          </div>
+          <div class="mini-stats">
+            <div class="mini-stat">
+              <span class="stat-label">Best</span>
+              <strong id="player-best">0</strong>
+            </div>
+            <div class="mini-stat">
+              <span class="stat-label">Games</span>
+              <strong id="player-games">0</strong>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </section>
+
+    <section id="briefing-screen" class="screen card hidden">
+      <p class="eyebrow" id="briefing-step">Level 1 of 3</p>
+      <h2 id="briefing-title"></h2>
+      <p id="briefing-description" class="briefing-copy"></p>
+      <ul id="briefing-points" class="briefing-points"></ul>
+      <button id="briefing-btn" class="primary-btn">Start Level</button>
+    </section>
+
+    <section id="game-screen" class="screen card hidden">
+      <div class="hud">
+        <div>
+          <p class="hud-label">Stage</p>
+          <h2 id="level-title">NeuroDash</h2>
+        </div>
+        <div class="hud-right">
+          <div class="hud-chip">
+            <span class="hud-label">Player</span>
+            <strong id="hud-username">Guest</strong>
+          </div>
+          <div class="hud-chip">
+            <span class="hud-label">Score</span>
+            <strong id="score">0</strong>
+          </div>
+          <div class="hud-chip">
+            <span class="hud-label">Timer</span>
+            <strong id="timer">--</strong>
+          </div>
+        </div>
+      </div>
+
+      <p id="level-helper" class="level-helper"></p>
+      <div id="game-area" class="game-area"></div>
+    </section>
+
+    <section id="result-screen" class="screen card hidden">
+      <p class="eyebrow">Run complete</p>
+      <h2 id="result-title">NeuroDash Complete</h2>
+      <p id="result-summary" class="briefing-copy"></p>
+      <div class="result-score" id="final-score">Score: 0</div>
+      <p id="save-status" class="message-text"></p>
+      <button id="restart-btn" class="primary-btn">Play Again</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
